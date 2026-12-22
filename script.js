@@ -1,3 +1,5 @@
+"use strict";
+
 const LURRALDEAK = [
   "Araba",
   "Bizkaia",
@@ -18,6 +20,7 @@ const lurraldeIragazkia = document.getElementById("lurralde-iragazkia");
 const egutegiAtala = document.getElementById("egutegi-atala");
 
 function dataBaliozkoa(data) {
+  if (typeof data !== "string") return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return false;
 
   const d = new Date(data + "T12:00:00");
@@ -29,7 +32,9 @@ function dataBaliozkoa(data) {
 }
 
 function formatua(data) {
-  if (!dataBaliozkoa(data)) return "Data zehaztu gabe";
+  if (!dataBaliozkoa(data)) {
+    return "Data zehaztu gabe";
+  }
 
   return new Date(data + "T12:00:00")
     .toLocaleDateString("eu-ES", {
@@ -40,7 +45,7 @@ function formatua(data) {
 }
 
 function iragazitakoEkitaldiak() {
-  const testua = bilaketa.value.toLocaleLowerCase("eu");
+  const testua = bilaketa.value.trim().toLocaleLowerCase("eu");
   const lurraldea = lurraldeIragazkia.value;
 
   return ekitaldiak.filter(e => {
@@ -74,7 +79,8 @@ function sortuTxartela(e) {
   azalpena.textContent = e.deskribapena;
 
   const antolatzailea = document.createElement("p");
-  antolatzailea.textContent = `Antolatzailea: ${e.antolatzailea}`;
+  antolatzailea.textContent =
+    `Antolatzailea: ${e.antolatzailea}`;
 
   const kontaktua = document.createElement("div");
 
@@ -86,12 +92,22 @@ function sortuTxartela(e) {
   }
 
   if (e.telefono) {
-    if (e.email) kontaktua.append(document.createElement("br"));
+    if (e.email) {
+      kontaktua.append(document.createElement("br"));
+    }
 
     const telefonoa = document.createElement("a");
-    telefonoa.href = `tel:${e.telefono.replace(/[^\d+]/g, "")}`;
+    telefonoa.href =
+      `tel:${e.telefono.replace(/[^\d+]/g, "")}`;
     telefonoa.textContent = `☎ ${e.telefono}`;
     kontaktua.append(telefonoa);
+  }
+
+  if (!e.email && !e.telefono) {
+    const mezua = document.createElement("p");
+    mezua.textContent =
+      "Harremanetarako datuak laster argitaratuko dira.";
+    kontaktua.append(mezua);
   }
 
   txartela.append(
@@ -113,12 +129,15 @@ function erakutsiZerrenda() {
 
   if (emaitzak.length === 0) {
     const mezua = document.createElement("p");
-    mezua.textContent = "Ez dago bilaketarekin bat datorren ekitaldirik.";
+    mezua.textContent =
+      "Ez dago bilaketarekin bat datorren ekitaldirik.";
     zerrenda.append(mezua);
     return;
   }
 
-  emaitzak.forEach(e => zerrenda.append(sortuTxartela(e)));
+  emaitzak.forEach(e => {
+    zerrenda.append(sortuTxartela(e));
+  });
 }
 
 function erakutsiEgutegia() {
@@ -130,12 +149,17 @@ function erakutsiEgutegia() {
   const urtea = unekoHilabetea.getFullYear();
   const hilabetea = unekoHilabetea.getMonth();
 
-  izenburua.textContent = unekoHilabetea.toLocaleDateString("eu-ES", {
-    year: "numeric",
-    month: "long"
-  });
+  izenburua.textContent =
+    unekoHilabetea.toLocaleDateString("eu-ES", {
+      year: "numeric",
+      month: "long"
+    });
 
-  ["Al", "Ar", "Az", "Og", "Or", "La", "Ig"].forEach(eguna => {
+  const astekoEgunak = [
+    "Al", "Ar", "Az", "Og", "Or", "La", "Ig"
+  ];
+
+  astekoEgunak.forEach(eguna => {
     const goiburua = document.createElement("div");
     goiburua.className = "egutegi-goiburua";
     goiburua.textContent = eguna;
@@ -144,7 +168,8 @@ function erakutsiEgutegia() {
 
   const lehenEguna = new Date(urtea, hilabetea, 1);
   const hutsuneak = (lehenEguna.getDay() + 6) % 7;
-  const egunKopurua = new Date(urtea, hilabetea + 1, 0).getDate();
+  const egunKopurua =
+    new Date(urtea, hilabetea + 1, 0).getDate();
 
   for (let i = 0; i < hutsuneak; i++) {
     const hutsunea = document.createElement("div");
@@ -166,25 +191,30 @@ function erakutsiEgutegia() {
     botoia.className = "egutegi-eguna";
     botoia.textContent = eguna;
 
-    if (egunekoak.length) {
+    if (egunekoak.length > 0) {
       botoia.classList.add("ekitaldiarekin");
       botoia.textContent += ` · ${egunekoak.length}`;
     }
 
     botoia.addEventListener("click", () => {
-      const helmuga = document.getElementById("eguneko-ekitaldiak");
+      const helmuga =
+        document.getElementById("eguneko-ekitaldiak");
+
       helmuga.replaceChildren();
 
       const titulua = document.createElement("h3");
       titulua.textContent = formatua(data);
       helmuga.append(titulua);
 
-      if (!egunekoak.length) {
+      if (egunekoak.length === 0) {
         const mezua = document.createElement("p");
-        mezua.textContent = "Ez dago ekitaldirik egun honetan.";
+        mezua.textContent =
+          "Ez dago ekitaldirik egun honetan.";
         helmuga.append(mezua);
       } else {
-        egunekoak.forEach(e => helmuga.append(sortuTxartela(e)));
+        egunekoak.forEach(e => {
+          helmuga.append(sortuTxartela(e));
+        });
       }
     });
 
@@ -198,8 +228,11 @@ function aldatuIkuspegia(berria) {
   zerrenda.hidden = berria !== "zerrenda";
   egutegiAtala.hidden = berria !== "egutegia";
 
-  if (berria === "egutegia") erakutsiEgutegia();
-  else erakutsiZerrenda();
+  if (berria === "egutegia") {
+    erakutsiEgutegia();
+  } else {
+    erakutsiZerrenda();
+  }
 }
 
 function eguneratu() {
@@ -207,13 +240,15 @@ function eguneratu() {
 
   if (ikuspegia === "egutegia") {
     erakutsiEgutegia();
+
     document.getElementById("eguneko-ekitaldiak")
       .replaceChildren();
   }
 }
 
 function sortuLurraldeBotoiak() {
-  const edukiontzia = document.getElementById("lurralde-botoiak");
+  const edukiontzia =
+    document.getElementById("lurralde-botoiak");
 
   LURRALDEAK.forEach(lurraldea => {
     const botoia = document.createElement("button");
@@ -225,7 +260,9 @@ function sortuLurraldeBotoiak() {
       aldatuIkuspegia("zerrenda");
 
       document.getElementById("ekitaldiak")
-        .scrollIntoView({ behavior: "smooth" });
+        .scrollIntoView({
+          behavior: "smooth"
+        });
     });
 
     edukiontzia.append(botoia);
@@ -233,10 +270,14 @@ function sortuLurraldeBotoiak() {
 }
 
 document.getElementById("zerrenda-botoia")
-  .addEventListener("click", () => aldatuIkuspegia("zerrenda"));
+  .addEventListener("click", () => {
+    aldatuIkuspegia("zerrenda");
+  });
 
 document.getElementById("egutegi-botoia")
-  .addEventListener("click", () => aldatuIkuspegia("egutegia"));
+  .addEventListener("click", () => {
+    aldatuIkuspegia("egutegia");
+  });
 
 document.getElementById("aurreko-hilabetea")
   .addEventListener("click", () => {
@@ -245,8 +286,11 @@ document.getElementById("aurreko-hilabetea")
       unekoHilabetea.getMonth() - 1,
       1
     );
+
     erakutsiEgutegia();
-    document.getElementById("eguneko-ekitaldiak").replaceChildren();
+
+    document.getElementById("eguneko-ekitaldiak")
+      .replaceChildren();
   });
 
 document.getElementById("hurrengo-hilabetea")
@@ -256,23 +300,37 @@ document.getElementById("hurrengo-hilabetea")
       unekoHilabetea.getMonth() + 1,
       1
     );
+
     erakutsiEgutegia();
-    document.getElementById("eguneko-ekitaldiak").replaceChildren();
+
+    document.getElementById("eguneko-ekitaldiak")
+      .replaceChildren();
   });
 
 bilaketa.addEventListener("input", eguneratu);
-lurraldeIragazkia.addEventListener("change", eguneratu);
+
+lurraldeIragazkia.addEventListener(
+  "change",
+  eguneratu
+);
 
 sortuLurraldeBotoiak();
 
 fetch("events.json")
   .then(erantzuna => {
-    if (!erantzuna.ok) throw new Error("Ezin izan dira datuak kargatu.");
+    if (!erantzuna.ok) {
+      throw new Error(
+        "Ezin izan dira ekitaldien datuak kargatu."
+      );
+    }
+
     return erantzuna.json();
   })
   .then(datuak => {
     if (!Array.isArray(datuak)) {
-      throw new Error("Ekitaldien formatua ez da zuzena.");
+      throw new Error(
+        "Ekitaldien formatua ez da zuzena."
+      );
     }
 
     ekitaldiak = datuak
@@ -290,15 +348,20 @@ fetch("events.json")
       )
       .map(e => ({
         ...e,
-        email: typeof e.email === "string" ? e.email : "",
-        telefono: typeof e.telefono === "string" ? e.telefono : ""
+        email:
+          typeof e.email === "string" ? e.email : "",
+        telefono:
+          typeof e.telefono === "string" ? e.telefono : ""
       }))
-      .sort((a, b) => a.data.localeCompare(b.data));
+      .sort((a, b) =>
+        a.data.localeCompare(b.data)
+      );
 
     eguneratu();
   })
   .catch(errorea => {
     console.error(errorea);
+
     zerrenda.textContent =
       "Ezin izan dira ekitaldiak kargatu. Saiatu berriro geroago.";
   });
