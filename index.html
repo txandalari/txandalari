@@ -1,33 +1,266 @@
 <!DOCTYPE html>
 <html lang="eu">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TXANDALARI: Euskal Herriko kultur ekitaldietan boluntario gisa parte hartzeko aukerak.">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="TXANDALARI: Euskal Herriko kultur ekitaldietan boluntario gisa parte hartzeko aukerak.">
+
   <title>TXANDALARI | Kultura denon artean</title>
+
   <link rel="stylesheet" href="style.css">
+
   <script src="script.js" defer></script>
 </head>
 
 <body>
+
+  <!-- GOIBURUA -->
+
   <header class="goiburua">
     <div class="edukiontzia">
-      <a class="marka" href="#">✳ TXANDALARI</a>
+
+      <a class="marka" href="#">
+        ✳ TXANDALARI
+      </a>
+
       <nav aria-label="Nabigazio nagusia">
         <a href="#ekitaldiak">Ekitaldiak</a>
         <a href="#lurraldeak">Lurraldeak</a>
         <a href="#antolatzaileak">Antolatzaileak</a>
       </nav>
+
     </div>
   </header>
 
+
   <main>
+
+    <!-- HASIERAKO AURKEZPENA -->
+
     <section class="hero">
       <div class="edukiontzia">
-        <span class="etiketa">EUSKAL HERRIKO KULTUR BOLUNTARIOTZA</span>
-        <h1>Kultura denon artean egiten dugu!</h1>
+
+        <span class="etiketa">
+          EUSKAL HERRIKO KULTUR BOLUNTARIOTZA
+        </span>
+
+        <h1>
+          Kultura denon artean egiten dugu!
+        </h1>
+
         <p>
           Ezagutu Euskal Herriko kultur ekitaldiak,
           aurkitu zure txanda eta lagundu antolaketan.
         </p>
-        <a class="b
+
+        <a class="botoia" href="#ekitaldiak">
+          Aurkitu zure txanda →
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- EKITALDIAK -->
+
+    <section id="ekitaldiak" class="atala edukiontzia">
+
+      <h2>Ekitaldiak</h2>
+
+      <p>
+        Bilatu boluntarioak behar dituzten kultur ekitaldiak.
+      </p>
+
+      <!-- BILAKETA ETA IRAGAZKIAK -->
+
+      <div class="iragazkiak">
+
+        <label>
+          Bilatu
+
+          <input
+            id="bilaketa"
+            type="search"
+            placeholder="Ekitaldia edo herria">
+        </label>
+
+        <label>
+          Lurraldea
+
+          <select id="lurralde-iragazkia">
+
+            <option value="">
+              Lurralde guztiak
+            </option>
+
+            <option>Araba</option>
+            <option>Bizkaia</option>
+            <option>Gipuzkoa</option>
+            <option>Lapurdi</option>
+            <option>Nafarroa Beherea</option>
+            <option>Nafarroa Garaia</option>
+            <option>Zuberoa</option>
+
+          </select>
+        </label>
+
+      </div>
+
+
+      <!-- IKUSPEGIAK -->
+
+      <div class="ikuspegiak">
+
+        <button
+          type="button"
+          id="zerrenda-botoia">
+          ☰ Zerrenda
+        </button>
+
+        <button
+          type="button"
+          id="egutegi-botoia">
+          ▦ Egutegia
+        </button>
+
+      </div>
+
+
+      <!-- EKITALDIEN ZERRENDA -->
+
+      <div
+        id="ekitaldi-zerrenda"
+        class="txartelak"
+        aria-live="polite">
+      </div>
+
+
+      <!-- EGUTEGIA -->
+
+      <section id="egutegi-atala" hidden>
+
+        <div class="egutegi-kontrolak">
+
+          <button
+            type="button"
+            id="aurreko-hilabetea"
+            aria-label="Aurreko hilabetea">
+            ‹
+          </button>
+
+          <h3 id="hilabete-izena"></h3>
+
+          <button
+            type="button"
+            id="hurrengo-hilabetea"
+            aria-label="Hurrengo hilabetea">
+            ›
+          </button>
+
+        </div>
+
+        <div id="egutegia" class="egutegia"></div>
+
+        <div
+          id="eguneko-ekitaldiak"
+          aria-live="polite">
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- EUSKAL HERRIKO LURRALDEAK -->
+
+    <section id="lurraldeak" class="atala lurralde-atala">
+
+      <div class="edukiontzia">
+
+        <h2>
+          Zazpi lurralde, hamaika aukera
+        </h2>
+
+        <p>
+          Aukeratu lurralde bat bertako ekitaldiak ezagutzeko.
+        </p>
+
+        <div
+          id="lurralde-botoiak"
+          class="lurralde-sarea">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ANTOLATZAILEENTZAKO ATALA -->
+
+    <section
+      id="antolatzaileak"
+      class="atala edukiontzia">
+
+      <div class="antolatzaile-kutxa">
+
+        <h2>
+          Ekitaldi bat antolatzen duzu?
+        </h2>
+
+        <p>
+          Boluntarioak behar badituzu,
+          bidali zure ekitaldiaren informazioa
+          TXANDALARIra.
+        </p>
+
+        <!-- TALLY FORMULARIOAREN ESTeka -->
+
+        <a
+          id="proposatu-botoia"
+          class="botoia"
+          href="https://tally.so/r/DqeNoR"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Eskatu txandalariak →
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ORRIAREN OINA -->
+
+  <footer>
+
+    <div class="edukiontzia">
+
+      <strong>
+        ✳ TXANDALARI
+      </strong>
+
+      <p>
+        Euskal Herriko kultura, denon artean.
+      </p>
+
+      <small>
+        TXANDALARIk ekitaldien berri ematen du.
+        Parte hartzeko, jarri harremanetan
+        antolatzailearekin.
+      </small>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
