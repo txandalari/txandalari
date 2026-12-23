@@ -22,5 +22,18 @@
     "antolatzailea": "Adibidezko antolatzailea",
     "email": "",
     "telefono": ""
-  }
+  },
+  {
+  "id": 3,
+  "izena": "Aske jaialdia",
+  "herria": "Durango",
+  "lurraldea": "Bizkaia",
+  "data": "2027-02-20",
+  "mota": "Musika",
+  "deskribapena": "Laguntzaileak behar dira.",
+  "antolatzailea": "ASKE",
+  "email": "",
+  "telefono": "",
+  "irudia": "aske.jpg"
+}
 ]
