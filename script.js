@@ -65,7 +65,21 @@ function iragazitakoEkitaldiak() {
 function sortuTxartela(e) {
   const txartela = document.createElement("article");
   txartela.className = "txartela";
+ 
+  // EKITALDIAREN IRUDIA
 
+  if (e.irudia && typeof e.irudia === "string") {
+
+    const irudia = document.createElement("img");
+
+    irudia.src = e.irudia;
+    irudia.alt = e.izena + " ekitaldiaren irudia";
+    irudia.className = "ekitaldi-irudia";
+    irudia.loading = "lazy";
+
+    txartela.append(irudia);
+  }
+  
   const goiburua = document.createElement("small");
   goiburua.textContent = `${e.lurraldea} · ${e.mota}`;
 
