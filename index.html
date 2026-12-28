@@ -18,6 +18,7 @@
     :root {
       --gorria: #aa3037;
       --berdea: #216447;
+      --berde-iluna: #123f2c;
       --horia: #efbd62;
       --atzealdea: #faf9f5;
       --testua: #25372f;
@@ -46,13 +47,14 @@
     }
 
     /* ========================================
-       GOIBURUA
+       GOIBURUA - LOGO HORIZONTAL BERRIA
     ======================================== */
 
     .goiburua {
-      background: #123f2c;
-      color: white;
-      padding: 12px 0;
+      background: #ffffff;
+      color: var(--berde-iluna);
+      padding: 14px 0;
+      border-bottom: 1px solid #e0e4dd;
     }
 
     .goiburua .edukiontzia {
@@ -60,36 +62,39 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 20px;
     }
 
     .marka {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      color: white;
     }
 
     .marka-logoa {
-      width: 280px;
+      display: block;
+      width: 300px;
       max-width: 100%;
       height: auto;
-      display: block;
+      object-fit: contain;
     }
 
     nav {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 28px;
     }
 
     nav a {
-      color: white;
+      color: var(--berde-iluna);
       text-decoration: none;
       font-weight: 600;
+      transition: color 0.2s;
     }
 
     nav a:hover {
+      color: var(--gorria);
       text-decoration: underline;
     }
 
@@ -282,7 +287,7 @@
     ======================================== */
 
     footer {
-      background: #123f2c;
+      background: var(--berde-iluna);
       color: white;
       padding: 35px 0;
       text-align: center;
@@ -300,6 +305,9 @@
       max-width: 100%;
       height: auto;
       object-fit: contain;
+      background: white;
+      border-radius: 6px;
+      padding: 6px;
     }
 
     footer small {
@@ -315,12 +323,18 @@
     @media (max-width: 600px) {
 
       .goiburua .edukiontzia {
+        flex-direction: column;
         justify-content: center;
+        gap: 12px;
+      }
+
+      .marka-logoa {
+        width: 260px;
       }
 
       nav {
         justify-content: center;
-        gap: 20px;
+        gap: 24px;
       }
 
       .lurralde-sarea {
@@ -339,6 +353,10 @@
 
       .antolatzaile-kutxa {
         padding: 30px 20px;
+      }
+
+      .footer-logoa {
+        width: 190px;
       }
     }
   </style>
@@ -445,10 +463,8 @@
       <div class="footer-marka">
 
         <img src="logo.png"
-             alt=""
+             alt="TXANDALARI"
              class="footer-logoa">
-
-        <strong>TXANDALARI</strong>
 
       </div>
 
