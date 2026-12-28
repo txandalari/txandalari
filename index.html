@@ -1,201 +1,417 @@
 <!DOCTYPE html>
 <html lang="eu">
-
 <head>
   <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="description"
         content="TXANDALARI: Euskal Herriko kultur ekitaldietan boluntario gisa parte hartzeko aukerak.">
 
   <title>TXANDALARI | Kultura denon artean</title>
-
   <link rel="icon" type="image/png" href="logo.png">
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ========================================
+       TXANDALARI - ESTILO OROKORRAK
+    ======================================== */
 
-  <script src="script.js" defer></script>
+    :root {
+      --gorria: #aa3037;
+      --berdea: #216447;
+      --horia: #efbd62;
+      --atzealdea: #faf9f5;
+      --testua: #25372f;
+      --zuria: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      color: var(--testua);
+      background: var(--atzealdea);
+      line-height: 1.6;
+    }
+
+    .edukiontzia {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    /* ========================================
+       GOIBURUA
+    ======================================== */
+
+    .goiburua {
+      background: #123f2c;
+      color: white;
+      padding: 12px 0;
+    }
+
+    .goiburua .edukiontzia {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .marka {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: white;
+    }
+
+    .marka-logoa {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========================================
+       BOTOIAK
+    ======================================== */
+
+    button {
+      background: var(--berdea);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--gorria);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--horia);
+      outline-offset: 3px;
+    }
+
+    .botoia {
+      display: inline-block;
+      background: var(--berdea);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* ========================================
+       ATALAK
+    ======================================== */
+
+    .atala {
+      padding-top: 55px;
+      padding-bottom: 55px;
+    }
+
+    .atala h2 {
+      font-size: clamp(25px, 4vw, 35px);
+      margin-bottom: 10px;
+    }
+
+    /* ========================================
+       EKITALDIAK
+    ======================================== */
+
+    #ekitaldiak {
+      padding-top: 35px;
+    }
+
+    #ekitaldiak h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin: 0 0 8px;
+    }
+
+    .sarrera {
+      margin-top: 0;
+      color: #52645a;
+    }
+
+    /* ========================================
+       LURRALDEEN BOTOIAK
+    ======================================== */
+
+    .lurralde-sarea {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+
+    .lurralde-sarea button {
+      background: #e8f0e9;
+      color: var(--berdea);
+      border: 2px solid transparent;
+      padding: 10px 16px;
+      border-radius: 30px;
+      transition: background 0.2s;
+    }
+
+    .lurralde-sarea button:hover {
+      background: #d3e5d7;
+    }
+
+    .lurralde-sarea button.aktiboa {
+      background: var(--berdea);
+      color: white;
+    }
+
+    /* ========================================
+       EKITALDIEN TXARTELAK
+    ======================================== */
+
+    .txartelak {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 22px;
+    }
+
+    .txartela {
+      background: white;
+      border: 1px solid #e0e4dd;
+      border-radius: 13px;
+      padding: 23px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .04);
+    }
+
+    .txartela h3 {
+      margin: 10px 0;
+      font-size: 22px;
+    }
+
+    .txartela small {
+      color: var(--berdea);
+      font-weight: 700;
+    }
+
+    .txartela a {
+      color: var(--berdea);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .ekitaldi-irudia {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-bottom: 18px;
+    }
+
+    .kokapena {
+      font-weight: 600;
+      color: #52645a;
+    }
+
+    .kontaktua {
+      margin-top: 18px;
+    }
+
+    .kontaktua a {
+      display: inline-block;
+      margin: 4px 10px 4px 0;
+    }
+
+    .mezu-hutsa {
+      grid-column: 1 / -1;
+      padding: 35px;
+      text-align: center;
+      background: #e8f0e9;
+      border-radius: 12px;
+    }
+
+    /* ========================================
+       ANTOLATZAILEAK
+    ======================================== */
+
+    .antolatzaile-kutxa {
+      background: var(--berdea);
+      color: white;
+      text-align: center;
+      border-radius: 16px;
+      padding: 45px 25px;
+    }
+
+    .antolatzaile-kutxa .botoia {
+      background: var(--horia);
+      color: #263522;
+      margin-top: 15px;
+    }
+
+    .antolatzaile-kutxa .botoia:hover {
+      background: #ffce76;
+    }
+
+    /* ========================================
+       ORRIAREN OINA
+    ======================================== */
+
+    footer {
+      background: #123f2c;
+      color: white;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    .footer-marka {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logoa {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    footer small {
+      display: block;
+      margin-top: 15px;
+      opacity: 0.85;
+    }
+
+    /* ========================================
+       MUGIKORRAK
+    ======================================== */
+
+    @media (max-width: 600px) {
+
+      .goiburua .edukiontzia {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .lurralde-sarea {
+        gap: 8px;
+      }
+
+      .lurralde-sarea button {
+        font-size: 14px;
+        padding: 9px 13px;
+      }
+
+      .atala {
+        padding-top: 35px;
+        padding-bottom: 35px;
+      }
+
+      .antolatzaile-kutxa {
+        padding: 30px 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- GOIBURUA -->
+  <!-- ========================================
+       GOIBURUA
+  ======================================== -->
 
   <header class="goiburua">
     <div class="edukiontzia">
 
-      <a class="marka" href="#ekitaldiak"
+      <a class="marka"
+         href="#ekitaldiak"
          aria-label="TXANDALARI - Hasiera">
 
-        <img
-          src="logo.png"
-          alt="TXANDALARI"
-          class="marka-logoa">
-
-        <span>TXANDALARI</span>
-
+        <img src="logo.png"
+             alt="TXANDALARI"
+             class="marka-logoa">
       </a>
 
       <nav aria-label="Nabigazio nagusia">
         <a href="#ekitaldiak">Ekitaldiak</a>
-        <a href="#lurraldeak">Lurraldeak</a>
         <a href="#antolatzaileak">Antolatzaileak</a>
       </nav>
 
     </div>
   </header>
 
-
   <main>
 
-    <!-- EKITALDIAK -->
+    <!-- ========================================
+         EKITALDIAK
+    ======================================== -->
 
-    <section id="ekitaldiak" class="atala edukiontzia">
+    <section id="ekitaldiak"
+             class="atala edukiontzia">
 
       <h1>Ekitaldiak</h1>
 
-      <p>
+      <p class="sarrera">
         Aurkitu zure txanda eta parte hartu
         Euskal Herriko kultur ekitaldietan.
       </p>
 
-      <!-- BILAKETA ETA IRAGAZKIAK -->
+      <!-- LURRALDEEN BOTOIAK -->
 
-      <div class="iragazkiak">
-
-        <label>
-          Bilatu
-
-          <input
-            id="bilaketa"
-            type="search"
-            placeholder="Ekitaldia edo herria">
-        </label>
-
-        <label>
-          Lurraldea
-
-          <select id="lurralde-iragazkia">
-
-            <option value="">
-              Lurralde guztiak
-            </option>
-
-            <option>Araba</option>
-            <option>Bizkaia</option>
-            <option>Gipuzkoa</option>
-            <option>Lapurdi</option>
-            <option>Nafarroa Beherea</option>
-            <option>Nafarroa Garaia</option>
-            <option>Zuberoa</option>
-
-          </select>
-        </label>
-
+      <div id="lurralde-botoiak"
+           class="lurralde-sarea"
+           role="group"
+           aria-label="Ekitaldiak lurraldearen arabera iragazi">
       </div>
 
+      <!-- EKITALDIEN TXARTELAK -->
 
-      <!-- IKUSPEGIAK -->
-
-      <div class="ikuspegiak">
-
-        <button
-          type="button"
-          id="zerrenda-botoia">
-          ☰ Zerrenda
-        </button>
-
-        <button
-          type="button"
-          id="egutegi-botoia">
-          ▦ Egutegia
-        </button>
-
-      </div>
-
-
-      <!-- EKITALDIEN ZERRENDA -->
-
-      <div
-        id="ekitaldi-zerrenda"
-        class="txartelak"
-        aria-live="polite">
-      </div>
-
-
-      <!-- EGUTEGIA -->
-
-      <section id="egutegi-atala" hidden>
-
-        <div class="egutegi-kontrolak">
-
-          <button
-            type="button"
-            id="aurreko-hilabetea"
-            aria-label="Aurreko hilabetea">
-            ‹
-          </button>
-
-          <h3 id="hilabete-izena"></h3>
-
-          <button
-            type="button"
-            id="hurrengo-hilabetea"
-            aria-label="Hurrengo hilabetea">
-            ›
-          </button>
-
-        </div>
-
-        <div id="egutegia" class="egutegia"></div>
-
-        <div
-          id="eguneko-ekitaldiak"
-          aria-live="polite">
-        </div>
-
-      </section>
-
-    </section>
-
-
-    <!-- EUSKAL HERRIKO LURRALDEAK -->
-
-    <section id="lurraldeak" class="atala lurralde-atala">
-
-      <div class="edukiontzia">
-
-        <h2>
-          Zazpi lurralde, hamaika aukera
-        </h2>
-
-        <p>
-          Aukeratu lurralde bat bertako ekitaldiak ezagutzeko.
-        </p>
-
-        <div
-          id="lurralde-botoiak"
-          class="lurralde-sarea">
-        </div>
-
+      <div id="ekitaldi-zerrenda"
+           class="txartelak"
+           aria-live="polite">
       </div>
 
     </section>
 
+    <!-- ========================================
+         ANTOLATZAILEAK
+    ======================================== -->
 
-    <!-- ANTOLATZAILEENTZAKO ATALA -->
-
-    <section
-      id="antolatzaileak"
-      class="atala edukiontzia">
+    <section id="antolatzaileak"
+             class="atala edukiontzia">
 
       <div class="antolatzaile-kutxa">
 
-        <h2>
-          Ekitaldi bat antolatzen duzu?
-        </h2>
+        <h2>Ekitaldi bat antolatzen duzu?</h2>
 
         <p>
           Boluntarioak behar badituzu,
@@ -203,15 +419,12 @@
           TXANDALARIra.
         </p>
 
-        <a
-          id="proposatu-botoia"
-          class="botoia"
-          href="https://tally.so/r/DqeNoR"
-          target="_blank"
-          rel="noopener noreferrer">
+        <a class="botoia"
+           href="https://tally.so/r/DqeNoR"
+           target="_blank"
+           rel="noopener noreferrer">
 
           Eskatu txandalariak →
-
         </a>
 
       </div>
@@ -220,8 +433,9 @@
 
   </main>
 
-
-  <!-- ORRIAREN OINA -->
+  <!-- ========================================
+       ORRIAREN OINA
+  ======================================== -->
 
   <footer>
 
@@ -229,10 +443,9 @@
 
       <div class="footer-marka">
 
-        <img
-          src="logo.png"
-          alt=""
-          class="footer-logoa">
+        <img src="logo.png"
+             alt=""
+             class="footer-logoa">
 
         <strong>TXANDALARI</strong>
 
@@ -251,6 +464,458 @@
     </div>
 
   </footer>
+
+  <!-- ========================================
+       JAVASCRIPT ETA EKITALDIEN DATUAK
+  ======================================== -->
+
+  <script>
+    "use strict";
+
+    /* ========================================
+       LURRALDEAK
+    ======================================== */
+
+    const LURRALDEAK = [
+      "Araba",
+      "Bizkaia",
+      "Gipuzkoa",
+      "Lapurdi",
+      "Nafarroa Beherea",
+      "Nafarroa Garaia",
+      "Zuberoa"
+    ];
+
+    /* ========================================
+       EKITALDIAK
+
+       HEMEN GEHITU EDO ALDATU EKITALDIAK.
+
+       Ekitaldi batek lurralde bat edo gehiago
+       izan ditzake.
+
+       Adibidez:
+       lurraldeak: ["Araba", "Bizkaia", "Gipuzkoa"]
+
+       Irudia aukerakoa da.
+    ======================================== */
+
+    const EKITALDIAK = [
+
+      {
+        id: 1,
+        izena: "Ikastolen aldeko jaia",
+        herria: "Donostia",
+        lurraldeak: ["Gipuzkoa"],
+        data: "2027-05-16",
+        mota: "Ikastolen festa",
+        deskribapena:
+          "Harrera eta antolaketa lanetan laguntzeko boluntarioak behar dira.",
+        antolatzailea: "Adibidezko antolatzailea",
+        email: "",
+        telefono: "",
+        irudia: ""
+      },
+
+      {
+        id: 2,
+        izena: "Musika jaialdia",
+        herria: "Baiona",
+        lurraldeak: ["Lapurdi"],
+        data: "2027-06-12",
+        mota: "Musika",
+        deskribapena:
+          "Publikoari informazioa emateko laguntza.",
+        antolatzailea: "Adibidezko antolatzailea",
+        email: "",
+        telefono: "",
+        irudia: ""
+      },
+
+      {
+        id: 3,
+        izena: "Aske jaialdia",
+        herria: "Durango",
+        lurraldeak: ["Bizkaia"],
+        data: "2027-02-20",
+        mota: "Musika",
+        deskribapena:
+          "Laguntzaileak behar dira.",
+        antolatzailea: "ASKE",
+        email: "",
+        telefono: "",
+        irudia: "aske.jpg"
+      }
+
+    ];
+
+    /* ========================================
+       ALDAGAI NAGUSIAK
+    ======================================== */
+
+    let hautatutakoLurraldea = "";
+
+    const zerrenda =
+      document.getElementById("ekitaldi-zerrenda");
+
+    const lurraldeBotoiak =
+      document.getElementById("lurralde-botoiak");
+
+    /* ========================================
+       DATAREN BALIOZKOTASUNA
+    ======================================== */
+
+    function dataBaliozkoa(data) {
+
+      if (typeof data !== "string") {
+        return false;
+      }
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) {
+        return false;
+      }
+
+      const d = new Date(data + "T12:00:00");
+
+      return !isNaN(d.getTime()) &&
+        d.getFullYear() === Number(data.slice(0, 4)) &&
+        d.getMonth() + 1 === Number(data.slice(5, 7)) &&
+        d.getDate() === Number(data.slice(8, 10));
+    }
+
+    /* ========================================
+       DATAREN FORMATUA
+    ======================================== */
+
+    function formatua(data) {
+
+      if (!dataBaliozkoa(data)) {
+        return "Data zehaztu gabe";
+      }
+
+      return new Date(data + "T12:00:00")
+        .toLocaleDateString("eu-ES", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+    }
+
+    /* ========================================
+       EKITALDIEN BALIOZKOTASUNA
+    ======================================== */
+
+    function ekitaldiBaliozkoa(e) {
+
+      return e &&
+        typeof e.izena === "string" &&
+        typeof e.herria === "string" &&
+        Array.isArray(e.lurraldeak) &&
+        e.lurraldeak.length > 0 &&
+        e.lurraldeak.every(l =>
+          LURRALDEAK.includes(l)
+        ) &&
+        dataBaliozkoa(e.data) &&
+        typeof e.mota === "string" &&
+        typeof e.deskribapena === "string" &&
+        typeof e.antolatzailea === "string";
+    }
+
+    /* ========================================
+       EKITALDIAK PRESTATU
+    ======================================== */
+
+    const ekitaldiak = EKITALDIAK
+      .filter(ekitaldiBaliozkoa)
+      .sort((a, b) =>
+        a.data.localeCompare(b.data)
+      );
+
+    /* ========================================
+       EKITALDIAK IRAGAZI
+    ======================================== */
+
+    function iragazitakoEkitaldiak() {
+
+      const gaur = new Date();
+
+      const gaurkoData = [
+        gaur.getFullYear(),
+        String(gaur.getMonth() + 1).padStart(2, "0"),
+        String(gaur.getDate()).padStart(2, "0")
+      ].join("-");
+
+      return ekitaldiak.filter(e => {
+
+        const lurraldeEgokia =
+          !hautatutakoLurraldea ||
+          e.lurraldeak.includes(
+            hautatutakoLurraldea
+          );
+
+        const etorkizunekoa =
+          e.data >= gaurkoData;
+
+        return lurraldeEgokia && etorkizunekoa;
+
+      });
+    }
+
+    /* ========================================
+       EKITALDI BATEN TXARTELA SORTU
+    ======================================== */
+
+    function sortuTxartela(e) {
+
+      const txartela =
+        document.createElement("article");
+
+      txartela.className = "txartela";
+
+      /* IRUDIA */
+
+      if (e.irudia &&
+          typeof e.irudia === "string") {
+
+        const irudia =
+          document.createElement("img");
+
+        irudia.src = e.irudia;
+        irudia.alt =
+          e.izena + " ekitaldiaren irudia";
+
+        irudia.className = "ekitaldi-irudia";
+        irudia.loading = "lazy";
+
+        txartela.append(irudia);
+      }
+
+      /* LURRALDEAK ETA MOTA */
+
+      const goiburua =
+        document.createElement("small");
+
+      goiburua.textContent =
+        e.lurraldeak.join(" · ") +
+        " | " + e.mota;
+
+      /* IZENA */
+
+      const izenburua =
+        document.createElement("h3");
+
+      izenburua.textContent = e.izena;
+
+      /* KOKAPENA ETA DATA */
+
+      const kokapena =
+        document.createElement("p");
+
+      kokapena.className = "kokapena";
+
+      kokapena.textContent =
+        "📍 " + e.herria +
+        " · " + formatua(e.data);
+
+      /* DESKRIBAPENA */
+
+      const azalpena =
+        document.createElement("p");
+
+      azalpena.textContent = e.deskribapena;
+
+      /* ANTOLATZAILEA */
+
+      const antolatzailea =
+        document.createElement("p");
+
+      antolatzailea.textContent =
+        "Antolatzailea: " + e.antolatzailea;
+
+      /* KONTAKTUA */
+
+      const kontaktua =
+        document.createElement("div");
+
+      kontaktua.className = "kontaktua";
+
+      if (e.email) {
+
+        const posta =
+          document.createElement("a");
+
+        posta.href = "mailto:" + e.email;
+        posta.textContent =
+          "✉ Posta elektronikoa";
+
+        kontaktua.append(posta);
+      }
+
+      if (e.telefono) {
+
+        const telefonoa =
+          document.createElement("a");
+
+        telefonoa.href =
+          "tel:" +
+          e.telefono.replace(/[^\d+]/g, "");
+
+        telefonoa.textContent =
+          "☎ " + e.telefono;
+
+        kontaktua.append(telefonoa);
+      }
+
+      if (!e.email && !e.telefono) {
+
+        const mezua =
+          document.createElement("p");
+
+        mezua.textContent =
+          "Harremanetarako datuak laster argitaratuko dira.";
+
+        kontaktua.append(mezua);
+      }
+
+      /* TXARTELA OSATU */
+
+      txartela.append(
+        goiburua,
+        izenburua,
+        kokapena,
+        azalpena,
+        antolatzailea,
+        kontaktua
+      );
+
+      return txartela;
+    }
+
+    /* ========================================
+       EKITALDIAK ERAKUTSI
+    ======================================== */
+
+    function erakutsiEkitaldiak() {
+
+      zerrenda.replaceChildren();
+
+      const emaitzak =
+        iragazitakoEkitaldiak();
+
+      if (emaitzak.length === 0) {
+
+        const mezua =
+          document.createElement("p");
+
+        mezua.className = "mezu-hutsa";
+
+        mezua.textContent =
+          "Oraingoz ez dago ekitaldirik " +
+          "hautatutako lurraldean.";
+
+        if (!hautatutakoLurraldea) {
+          mezua.textContent =
+            "Oraingoz ez dago hurrengo ekitaldirik.";
+        }
+
+        zerrenda.append(mezua);
+
+        return;
+      }
+
+      emaitzak.forEach(e => {
+        zerrenda.append(sortuTxartela(e));
+      });
+    }
+
+    /* ========================================
+       LURRALDEEN BOTOIAK
+    ======================================== */
+
+    function sortuLurraldeBotoiak() {
+
+      const aukerak = [
+        { izena: "Guztiak", balioa: "" },
+        ...LURRALDEAK.map(l => ({
+          izena: l,
+          balioa: l
+        }))
+      ];
+
+      aukerak.forEach(aukera => {
+
+        const botoia =
+          document.createElement("button");
+
+        botoia.type = "button";
+        botoia.textContent = aukera.izena;
+
+        const aktiboa =
+          aukera.balioa === hautatutakoLurraldea;
+
+        botoia.classList.toggle(
+          "aktiboa",
+          aktiboa
+        );
+
+        botoia.setAttribute(
+          "aria-pressed",
+          String(aktiboa)
+        );
+
+        botoia.addEventListener("click", () => {
+
+          hautatutakoLurraldea =
+            aukera.balioa;
+
+          eguneratuBotoiak();
+
+          erakutsiEkitaldiak();
+        });
+
+        lurraldeBotoiak.append(botoia);
+      });
+    }
+
+    /* ========================================
+       BOTOIEN EGOERA EGUNERATU
+    ======================================== */
+
+    function eguneratuBotoiak() {
+
+      const botoiak =
+        lurraldeBotoiak.querySelectorAll("button");
+
+      botoiak.forEach(botoia => {
+
+        const balioa =
+          botoia.textContent === "Guztiak"
+            ? ""
+            : botoia.textContent;
+
+        const aktiboa =
+          balioa === hautatutakoLurraldea;
+
+        botoia.classList.toggle(
+          "aktiboa",
+          aktiboa
+        );
+
+        botoia.setAttribute(
+          "aria-pressed",
+          String(aktiboa)
+        );
+      });
+    }
+
+    /* ========================================
+       HASIERATU
+    ======================================== */
+
+    sortuLurraldeBotoiak();
+    erakutsiEkitaldiak();
+
+  </script>
 
 </body>
 </html>
